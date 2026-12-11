@@ -2,7 +2,7 @@
 
 **Coole Gadgets und mehr!**
 
-Dieses Repository enthält das Branding von JanGadget und die Projekt-Webseite **[uniquedroid.github.io/jangadget](https://uniquedroid.github.io/jangadget/)** (Englisch/Deutsch).
+Dieses Repository enthält das Branding von JanGadget und die Projekt-Webseite **[jangadget.is-cool.dev](https://jangadget.is-cool.dev/)** (Englisch/Deutsch).
 
 | Ordner | Inhalt |
 |---|---|

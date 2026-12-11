@@ -2,10 +2,11 @@
 
 **Coole Gadgets und mehr!**
 
-Dieses Repository enthält das Branding von JanGadget.
+Dieses Repository enthält das Branding von JanGadget und die Projekt-Webseite **[uniquedroid.github.io/jangadget](https://uniquedroid.github.io/jangadget/)** (Englisch/Deutsch).
 
 | Ordner | Inhalt |
 |---|---|
+| `index.html`, `assets/` | Projekt-Webseite (GitHub Pages) |
 | [`Branding/`](Branding/README.md) | Markenhandbuch: Ton, Logo-Regeln, Farben, Typografie, Abstände |
 | `Branding/logos/` | Logo-Varianten (Komplettlogo, Bildmarke, Wortmarke – je normal und invers) |
 | `Branding/original/` | Original-Logo (PNG, transparent) |

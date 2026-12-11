@@ -1,0 +1,56 @@
+/* JanGadget — generated from tokens.json */
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Inter:wght@400;600;700&display=swap");
+
+:root, [data-theme="light"] {
+  --brand-navy: #00497f;
+  --brand-blue: #028aff;
+  --brand-navy-tagline: #044c7c;
+  --primary: #00497f;
+  --on-primary: #ffffff;
+  --surface-100: #ffffff;
+  --surface-200: #f2f6fa;
+  --tint: #d9ebff;
+  --border: #d5dee8;
+  --ink: #0e1a26;
+  --ink-muted: #4a5c6e;
+  --success: #1f7a4d;
+  --danger: #c62828;
+  --shadow-card: 0 2px 8px rgba(0,73,127,0.12);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-10: 40px;
+  --space-16: 64px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --font-display: Orbitron, "Eurostile", system-ui, sans-serif;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+[data-theme="dark"] {
+  --brand-navy: #00497f;
+  --brand-blue: #028aff;
+  --brand-navy-tagline: #044c7c;
+  --primary: #028aff;
+  --on-primary: #04121f;
+  --surface-100: #0b1624;
+  --surface-200: #12233a;
+  --tint: #12355a;
+  --border: #23384f;
+  --ink: #eef4fb;
+  --ink-muted: #9fb2c6;
+  --success: #4cc38a;
+  --danger: #ff6b6b;
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.45);
+}
+
+.display-xl { font-family: var(--font-display); font-size: 56px; line-height: 60px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+.display-l { font-family: var(--font-display); font-size: 36px; line-height: 42px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+.heading { font-family: var(--font-sans); font-size: 22px; line-height: 30px; font-weight: 700; }
+.tagline { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.small { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; }

@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Inter:wght@400;600&display=swap">
+<style>
+  html, body { margin: 0; }
+  .cover { position: relative; width: 960px; height: 288px; background: var(--surface-100); overflow: hidden; }
+  svg { position: absolute; left: 480px; top: 0; }
+  .navy { fill: var(--brand-navy); }
+  .blue { fill: var(--brand-blue); }
+  .tint { fill: var(--tint); }
+  .ink { fill: var(--ink); }
+  .ring { fill: none; stroke: var(--brand-blue); stroke-width: 4px; }
+  .lg { rx: var(--radius-lg); }
+  .text { position: absolute; left: 40px; bottom: 40px; max-width: 440px; }
+  .name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 64px; line-height: .95; color: var(--ink); }
+  .tag { margin: 16px 0 0; font-family: var(--font-sans); font-size: 14px; color: var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+  <svg width="480" height="288" viewBox="0 0 480 288">
+    <!-- blocks: brand-navy slab 160x320 (radius-lg, bleeds top+bottom), brand-blue pill 200x96 (radius-pill = 48), tint 112x136 (radius-lg, bleeds right), ink 112x112 (radius-lg)
+         arrangement: one tall navy slab with satellites to its right, like the robot head with its headset
+         pattern: literal motif — the antenna's orbit ring as one ellipse over the slab plus two vertical eye pills in brand-blue; chosen because the logo's face is navy with glowing blue eyes
+         scales: gaps space-4 (16), insets space-10 (40), radii radius-lg (16) and pills at half the short side -->
+    <rect class="navy lg" x="80" y="-16" width="160" height="320"/>
+    <ellipse class="ring" cx="160" cy="48" rx="104" ry="20"/>
+    <rect class="blue" x="120" y="112" width="24" height="64" rx="12"/>
+    <rect class="blue" x="176" y="112" width="24" height="64" rx="12"/>
+    <rect class="blue" x="256" y="40" width="200" height="96" rx="48"/>
+    <rect class="tint lg" x="384" y="152" width="112" height="136"/>
+    <rect class="ink lg" x="256" y="152" width="112" height="112"/>
+  </svg>
+  <div class="text">
+    <h1 class="name">JanGadget</h1>
+    <p class="tag">Coole Gadgets und mehr!</p>
+  </div>
+</div>
+</body>
+</html>

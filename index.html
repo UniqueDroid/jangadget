@@ -81,10 +81,6 @@
       .btn svg { width: 16px; height: 16px; flex: none; }
       .btn.sm { padding: 9px 14px; font-size: 13px; }
 
-      .stats { display: flex; gap: 40px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
-      .stats b { display: block; font: 700 28px/1 var(--font-display); color: var(--primary); margin-bottom: 6px; }
-      .stats span { font-size: 13px; color: var(--ink-muted); }
-
       .visual { position: relative; aspect-ratio: 1 / 1; max-width: 420px; justify-self: end; width: 100%; }
       .visual svg { position: absolute; inset: 0; width: 100%; height: 100%; }
       .v-navy { fill: var(--brand-navy); }
@@ -146,7 +142,6 @@
         .grid { grid-template-columns: 1fr; }
         .hero { padding: 48px 0; }
         .visual { display: none; }
-        .stats { gap: 24px; }
         .band { grid-template-columns: 1fr; padding: 28px; }
         section.block { padding: 56px 0; }
       }
@@ -178,11 +173,6 @@
           <div class="actions">
             <a class="btn primary" href="#projects" data-i18n="cta-projects">See the projects</a>
             <a class="btn gh" href="https://github.com/UniqueDroid" data-i18n="cta-github">GitHub profile</a>
-          </div>
-          <div class="stats">
-            <div><b>9</b><span data-i18n="stat-projects">projects</span></div>
-            <div><b>5</b><span data-i18n="stat-esp">ESP32 firmwares</span></div>
-            <div><b>2</b><span data-i18n="stat-lang">languages</span></div>
           </div>
         </div>
         <div class="visual" aria-hidden="true">
@@ -307,9 +297,6 @@
         "hero-lead": "Ich gebe alter Hardware ein zweites Leben, bringe KI aufs Smartphone und baue kleine ESP32-Geräte für mein Homelab. Alles hier ist Open Source und liegt auf GitHub.",
         "cta-projects": "Projekte ansehen",
         "cta-github": "GitHub-Profil",
-        "stat-projects": "Projekte",
-        "stat-esp": "ESP32-Firmwares",
-        "stat-lang": "Sprachen",
         "projects-title": "Projekte",
         "projects-sub": "Von NAS-Firmware bis zur E-Paper-Uhr.",
         "f-all": "Alle",

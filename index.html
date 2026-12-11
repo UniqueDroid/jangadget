@@ -5,326 +5,364 @@
     <title>JanGadget – Projects</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Open-source projects by JanGadget: NAS firmware, local AI on Android, PDF tools and ESP32 firmware." />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png" />
     <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Inter:wght@400;600;700&display=swap" />
     <style>
+      /* JanGadget design system tokens (Branding/tokens.json) */
       :root {
-        /* JanGadget design system, dark theme (Branding/tokens.json) */
         --brand-navy: #00497f;
         --brand-blue: #028aff;
-        --bg: #0b1624;
-        --bg-grad: #00497f;
-        --surface: #12233a;
-        --surface-hover: #163050;
-        --tint: #12355a;
-        --border: #23384f;
-        --ink: #eef4fb;
-        --ink-muted: #9fb2c6;
-        --on-primary: #04121f;
+        --primary: #00497f;
+        --on-primary: #ffffff;
+        --surface-100: #ffffff;
+        --surface-200: #f2f6fa;
+        --tint: #d9ebff;
+        --border: #d5dee8;
+        --ink: #0e1a26;
+        --ink-muted: #4a5c6e;
+        --shadow-card: 0 2px 8px rgba(0, 73, 127, 0.12);
         --font-display: Orbitron, "Eurostile", system-ui, sans-serif;
         --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
         --radius-sm: 4px;
         --radius-md: 8px;
         --radius-lg: 16px;
       }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --primary: #028aff;
+          --on-primary: #04121f;
+          --surface-100: #0b1624;
+          --surface-200: #12233a;
+          --tint: #12355a;
+          --border: #23384f;
+          --ink: #eef4fb;
+          --ink-muted: #9fb2c6;
+          --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.45);
+        }
+      }
+
       * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        font-family: var(--font-sans);
-        line-height: 1.55;
-        color: var(--ink);
-        background: radial-gradient(ellipse 900px 520px at 50% -12%, #00497f99, transparent) var(--bg);
-        min-height: 100vh;
-      }
-      a { color: var(--brand-blue); }
-      .wrap { max-width: 720px; margin: 0 auto; padding: 16px 20px 56px; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; font-family: var(--font-sans); font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--surface-100); }
+      a { color: var(--primary); }
+      .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+      :focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
 
-      .topbar { display: flex; justify-content: flex-end; }
-      .lang {
-        display: inline-flex; border: 1px solid var(--border); border-radius: 999px;
-        padding: 3px; background: #0b162499;
-      }
-      .lang button {
-        appearance: none; border: 0; background: none; cursor: pointer;
-        font: 600 13px/1 var(--font-sans); letter-spacing: 0.04em;
-        color: var(--ink-muted); padding: 7px 12px; border-radius: 999px;
-      }
-      .lang button[aria-pressed="true"] { background: var(--brand-blue); color: var(--on-primary); }
-      .lang button:focus-visible, .btn:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
+      /* Nav */
+      .nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--surface-100) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+      .nav .container { display: flex; align-items: center; gap: 24px; height: 64px; }
+      .brand { font: 700 20px/1 var(--font-display); letter-spacing: .02em; color: var(--primary); text-decoration: none; }
+      footer .brand { font-size: 16px; }
+      .nav ul { display: flex; gap: 24px; list-style: none; margin: 0 0 0 auto; padding: 0; }
+      .nav ul a { color: var(--ink-muted); text-decoration: none; font-weight: 600; font-size: 14px; }
+      .nav ul a:hover { color: var(--ink); }
+      .lang { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+      .lang button { appearance: none; border: 0; background: none; cursor: pointer; font: 600 13px/1 var(--font-sans); letter-spacing: .04em; color: var(--ink-muted); padding: 7px 11px; border-radius: 999px; }
+      .lang button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
 
-      header { text-align: center; margin: 8px 0 40px; }
-      header img { width: min(340px, 78vw); height: auto; display: block; margin: 0 auto 26px; }
-      header h1 {
-        font: 700 1.35rem/1.3 var(--font-display); letter-spacing: 0.04em;
-        text-transform: uppercase; margin: 0 0 12px;
-      }
-      header p { color: var(--ink-muted); margin: 0 auto; max-width: 560px; }
-
-      h2.section {
-        font: 600 0.85rem/1 var(--font-display); letter-spacing: 0.18em; text-transform: uppercase;
-        color: var(--brand-blue); margin: 40px 0 16px;
-      }
-
-      .card {
-        display: grid; grid-template-columns: 64px 1fr; gap: 18px;
-        background: var(--surface); border: 1px solid var(--border);
-        border-radius: var(--radius-lg); padding: 22px 24px; margin-bottom: 16px;
-        transition: border-color .15s ease, background .15s ease;
-      }
-      .card:hover { border-color: #2f4a68; background: var(--surface-hover); }
-      .icon {
-        width: 64px; height: 64px; border-radius: 14px; overflow: hidden;
-        display: grid; place-items: center; background: var(--tint);
-      }
-      .icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
-      .icon.light { background: #ffffff; }
-      .icon.text {
-        font: 700 18px/1 var(--font-display); color: var(--ink);
-        background: var(--brand-navy);
-      }
-      .card h3 { margin: 0; font-size: 1.15rem; letter-spacing: -0.01em; }
-      .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 10px; }
-      .tag, .version {
-        font: 600 12px/1 var(--font-sans); letter-spacing: 0.02em;
-        padding: 5px 10px; border-radius: 999px; white-space: nowrap;
-      }
-      .tag { color: var(--ink-muted); border: 1px solid var(--border); }
-      .version { color: var(--brand-blue); background: #028aff1a; border: 1px solid #028aff40; }
-      .version[hidden] { display: none; }
-      .card p { margin: 0 0 16px; color: var(--ink-muted); font-size: 0.95rem; }
-      .shot { width: 100%; max-width: 260px; border-radius: var(--radius-md); border: 1px solid var(--border); display: block; margin: 0 0 16px; }
-      .links { display: flex; flex-wrap: wrap; gap: 10px; }
-      .btn {
-        display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-        font: 600 14px/1 var(--font-sans); padding: 10px 16px; border-radius: 999px;
-        border: 1px solid var(--border); color: var(--ink); background: #0b162466;
-        transition: border-color .12s ease, transform .12s ease, filter .12s ease;
-      }
-      .btn:hover { border-color: var(--brand-blue); transform: translateY(-1px); }
-      .btn.primary { background: var(--brand-blue); border-color: var(--brand-blue); color: var(--on-primary); }
-      .btn.primary:hover { filter: brightness(1.08); }
+      /* Hero */
+      .hero { padding: 72px 0 64px; border-bottom: 1px solid var(--border); }
+      .hero .container { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: center; }
+      .eyebrow { font: 700 13px/20px var(--font-sans); letter-spacing: .3em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 16px; }
+      .hero h1 { font: 700 clamp(32px, 4.6vw, 52px)/1.08 var(--font-display); text-transform: uppercase; letter-spacing: .01em; margin: 0 0 24px; }
+      .hero h1 em { font-style: normal; color: var(--brand-blue); }
+      .hero p.lead { font-size: 18px; line-height: 28px; color: var(--ink-muted); margin: 0 0 32px; max-width: 34em; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 600 14px/1 var(--font-sans); letter-spacing: .02em; padding: 13px 20px; border-radius: var(--radius-md); border: 1px solid var(--border); color: var(--ink); background: var(--surface-100); transition: border-color .12s, transform .12s, filter .12s; }
+      .btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+      .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+      .btn.primary:hover { filter: brightness(1.1); }
       .btn svg { width: 16px; height: 16px; flex: none; }
+      .btn.sm { padding: 9px 14px; font-size: 13px; }
 
-      .note {
-        margin-top: 40px; padding: 18px 22px; border-radius: var(--radius-lg);
-        border: 1px solid #028aff40; background: #028aff12; color: var(--ink-muted); font-size: 0.92rem;
-      }
-      .note strong { color: var(--ink); }
+      .stats { display: flex; gap: 40px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
+      .stats b { display: block; font: 700 28px/1 var(--font-display); color: var(--primary); margin-bottom: 6px; }
+      .stats span { font-size: 13px; color: var(--ink-muted); }
 
-      footer {
-        margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
-        text-align: center; font-size: 13px; color: var(--ink-muted);
-      }
-      footer a { color: var(--ink-muted); }
+      .visual { position: relative; aspect-ratio: 1 / 1; max-width: 420px; justify-self: end; width: 100%; }
+      .visual svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .v-navy { fill: var(--brand-navy); }
+      .v-blue { fill: var(--brand-blue); }
+      .v-tint { fill: var(--tint); }
+      .v-ring { fill: none; stroke: var(--brand-blue); stroke-width: 3; }
+      .visual img { position: absolute; left: 13%; top: 29%; width: 55%; height: auto; }
 
-      @media (max-width: 520px) {
-        .card { grid-template-columns: 1fr; padding: 20px; }
-        .icon { width: 56px; height: 56px; }
+      /* Projects */
+      section.block { padding: 72px 0; }
+      .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 32px; }
+      .head h2, .about h2 { font: 600 36px/42px var(--font-display); text-transform: uppercase; letter-spacing: .02em; margin: 0; }
+      .head p { margin: 8px 0 0; color: var(--ink-muted); }
+      .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+      .filters button { appearance: none; cursor: pointer; font: 600 13px/1 var(--font-sans); letter-spacing: .04em; color: var(--ink-muted); background: var(--surface-100); border: 1px solid var(--border); padding: 9px 14px; border-radius: 999px; }
+      .filters button[aria-pressed="true"] { background: var(--tint); color: var(--ink); border-color: var(--primary); }
+
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+      .card { display: flex; flex-direction: column; background: var(--surface-100); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; transition: box-shadow .15s, border-color .15s, transform .15s; }
+      .card:hover { box-shadow: var(--shadow-card); border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); transform: translateY(-2px); }
+      .card[hidden] { display: none; }
+      .card .top { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+      .icon { width: 56px; height: 56px; border-radius: 14px; overflow: hidden; flex: none; display: grid; place-items: center; background: var(--surface-200); border: 1px solid var(--border); }
+      .icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .icon.white { background: #fff; }
+      .icon.text { background: var(--brand-navy); border-color: var(--brand-navy); color: #fff; font: 700 17px/1 var(--font-display); }
+      .card h3 { margin: 0; font-size: 20px; line-height: 26px; }
+      .cat { font: 600 12px/16px var(--font-sans); letter-spacing: .04em; color: var(--ink-muted); }
+      .card p { margin: 0 0 20px; color: var(--ink-muted); font-size: 15px; line-height: 23px; flex: 1; }
+      .shot { width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--border); margin: 0 0 16px; display: block; }
+      .card .links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .version { margin-left: auto; font: 600 12px/1 var(--font-sans); color: var(--primary); background: var(--tint); padding: 6px 10px; border-radius: 999px; }
+      .version[hidden] { display: none; }
+
+      /* Flasher band */
+      .band { background: var(--brand-navy); color: #fff; border-radius: var(--radius-lg); padding: 40px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; margin-top: 64px; }
+      .band h3 { font: 600 22px/30px var(--font-display); text-transform: uppercase; letter-spacing: .02em; margin: 0 0 8px; }
+      .band p { margin: 0; color: #d6e6f5; max-width: 40em; }
+      .band .btn { background: #fff; color: #00497f; border-color: #fff; }
+
+      /* About */
+      .about { background: var(--surface-200); border-top: 1px solid var(--border); }
+      .about .container { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
+      .about p { margin: 0 0 16px; color: var(--ink-muted); font-size: 17px; line-height: 27px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+      .chips span { font: 600 13px/1 var(--font-sans); padding: 8px 12px; border-radius: var(--radius-sm); background: var(--surface-100); border: 1px solid var(--border); color: var(--ink); }
+
+      footer { border-top: 1px solid var(--border); padding: 32px 0; }
+      footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 13px; color: var(--ink-muted); }
+
+      @media (max-width: 960px) {
+        .grid { grid-template-columns: repeat(2, 1fr); }
+        .hero .container { grid-template-columns: 1fr; gap: 40px; }
+        .visual { justify-self: start; max-width: 320px; }
+        .about .container { grid-template-columns: 1fr; gap: 24px; }
       }
-      @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+      @media (max-width: 640px) {
+        .nav ul { display: none; }
+        .lang { margin-left: auto; }
+        .grid { grid-template-columns: 1fr; }
+        .hero { padding: 48px 0; }
+        .visual { display: none; }
+        .stats { gap: 24px; }
+        .band { grid-template-columns: 1fr; padding: 28px; }
+        section.block { padding: 56px 0; }
+      }
+      @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <div class="topbar">
+    <nav class="nav">
+      <div class="container">
+        <a class="brand" href="#top">JanGadget</a>
+        <ul>
+          <li><a href="#projects" data-i18n="nav-projects">Projects</a></li>
+          <li><a href="#about" data-i18n="nav-about">About</a></li>
+          <li><a href="https://github.com/UniqueDroid">GitHub</a></li>
+        </ul>
         <div class="lang" role="group" aria-label="Language / Sprache">
           <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
           <button type="button" data-set-lang="de" aria-pressed="false">DE</button>
         </div>
       </div>
+    </nav>
 
-      <header>
-        <img src="assets/brand/logo-full-inverse.png" width="780" height="660" alt="JanGadget – Coole Gadgets und mehr!" />
-        <h1 data-i18n="title">Projects</h1>
-        <p data-i18n="intro">Open-source projects I build in my spare time: firmware for NAS boxes, watches and e-readers, a local AI server for Android and tools that run right in your browser.</p>
-      </header>
-
-      <h2 class="section" data-i18n="sec-software">Software &amp; systems</h2>
-
-      <article class="card" data-repo="UniqueDroid/ShareOS">
-        <div class="icon"><img src="assets/projects/shareos.svg" alt="" /></div>
+    <header class="hero" id="top">
+      <div class="container">
         <div>
-          <h3>ShareOS</h3>
-          <div class="meta"><span class="tag" data-i18n="tag-nas">NAS firmware</span><span class="version" hidden></span></div>
-          <p data-i18n="d-shareos">A modern system for your D-Link NAS. Free, open-source firmware that brings discontinued D-Link ShareCenter boxes (DNS-320L, DNS-320, DNS-325, DNS-1200-05) back to life. Based on Alt-F.</p>
-          <div class="links">
-            <a class="btn primary" href="https://uniquedroid.github.io/ShareOS/" data-i18n="l-website">Website</a>
-            <a class="btn gh" href="https://github.com/UniqueDroid/ShareOS">GitHub</a>
+          <p class="eyebrow">Coole Gadgets und mehr!</p>
+          <h1 data-i18n="hero-title">Firmware, tools &amp; <em>gadgets</em> – built in my spare time.</h1>
+          <p class="lead" data-i18n="hero-lead">I give old hardware a second life, put AI on a smartphone and build small ESP32 devices for my homelab. Everything here is open source and lives on GitHub.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projects" data-i18n="cta-projects">See the projects</a>
+            <a class="btn gh" href="https://github.com/UniqueDroid" data-i18n="cta-github">GitHub profile</a>
+          </div>
+          <div class="stats">
+            <div><b>9</b><span data-i18n="stat-projects">projects</span></div>
+            <div><b>5</b><span data-i18n="stat-esp">ESP32 firmwares</span></div>
+            <div><b>2</b><span data-i18n="stat-lang">languages</span></div>
           </div>
         </div>
-      </article>
+        <div class="visual" aria-hidden="true">
+          <svg viewBox="0 0 420 420">
+            <rect class="v-tint" x="60" y="0" width="360" height="360" rx="32" />
+            <rect class="v-navy" x="0" y="80" width="320" height="320" rx="160" />
+            <ellipse class="v-ring" cx="160" cy="250" rx="196" ry="42" transform="rotate(-14 160 250)" />
+            <rect class="v-blue" x="340" y="296" width="80" height="124" rx="40" />
+          </svg>
+          <img src="assets/brand/mark-inverse.png" width="454" height="413" alt="" />
+        </div>
+      </div>
+    </header>
 
-      <article class="card" data-repo="UniqueDroid/PocketNode">
-        <div class="icon"><img src="assets/projects/pocketnode.svg" alt="" /></div>
-        <div>
-          <h3>PocketNode</h3>
-          <div class="meta"><span class="tag">Android</span><span class="version" hidden></span></div>
-          <p data-i18n="d-pocketnode">Your AI server, running locally on Android. Turns a smartphone into a local LLM server with an OpenAI-compatible API, GPU acceleration, web chat and admin – no cloud.</p>
-          <div class="links">
-            <a class="btn primary" href="https://uniquedroid.github.io/pocketnode/" data-i18n="l-website">Website</a>
-            <a class="btn gh" href="https://github.com/UniqueDroid/PocketNode">GitHub</a>
+    <main>
+      <section class="block" id="projects">
+        <div class="container">
+          <div class="head">
+            <div>
+              <h2 data-i18n="projects-title">Projects</h2>
+              <p data-i18n="projects-sub">From NAS firmware to e-paper watches.</p>
+            </div>
+            <div class="filters" role="group" aria-label="Filter">
+              <button type="button" data-filter="all" aria-pressed="true" data-i18n="f-all">All</button>
+              <button type="button" data-filter="software" aria-pressed="false" data-i18n="f-software">Software &amp; systems</button>
+              <button type="button" data-filter="esp32" aria-pressed="false" data-i18n="f-esp32">ESP32 firmware</button>
+            </div>
+          </div>
+
+          <div class="grid">
+            <article class="card" data-cat="software" data-repo="UniqueDroid/ShareOS">
+              <div class="top"><div class="icon"><img src="assets/projects/shareos.svg" alt="" /></div><div><h3>ShareOS</h3><div class="cat" data-i18n="c-nas">NAS firmware</div></div></div>
+              <p data-i18n="d-shareos">A modern system for your D-Link NAS. Free firmware that brings discontinued ShareCenter boxes (DNS-320L, DNS-320, DNS-325, DNS-1200-05) back to life. Based on Alt-F.</p>
+              <div class="links"><a class="btn sm primary" href="https://uniquedroid.github.io/ShareOS/" data-i18n="l-website">Website</a><a class="btn sm gh" href="https://github.com/UniqueDroid/ShareOS">GitHub</a><span class="version" hidden></span></div>
+            </article>
+
+            <article class="card" data-cat="software" data-repo="UniqueDroid/PocketNode">
+              <div class="top"><div class="icon"><img src="assets/projects/pocketnode.svg" alt="" /></div><div><h3>PocketNode</h3><div class="cat">Android</div></div></div>
+              <p data-i18n="d-pocketnode">Your AI server, running locally on Android. A local LLM server with an OpenAI-compatible API, GPU acceleration, web chat and admin – no cloud.</p>
+              <div class="links"><a class="btn sm primary" href="https://uniquedroid.github.io/pocketnode/" data-i18n="l-website">Website</a><a class="btn sm gh" href="https://github.com/UniqueDroid/PocketNode">GitHub</a><span class="version" hidden></span></div>
+            </article>
+
+            <article class="card" data-cat="software" data-repo="UniqueDroid/JAPT">
+              <div class="top"><div class="icon white"><img src="assets/projects/japt.png" alt="" /></div><div><h3>JAPT</h3><div class="cat" data-i18n="c-webapp">Web app</div></div></div>
+              <p data-i18n="d-japt">Just Another PDF Tool. View, merge, split, fill in, sign and redact PDFs – entirely in your browser, offline, no uploads, no account.</p>
+              <div class="links"><a class="btn sm primary" href="https://japt.is-cool.dev/app/" data-i18n="l-launch">Launch app</a><a class="btn sm gh" href="https://github.com/UniqueDroid/JAPT">GitHub</a><span class="version" hidden></span></div>
+            </article>
+
+            <article class="card" data-cat="software" data-repo="UniqueDroid/WRECK">
+              <div class="top"><div class="icon"><img src="assets/projects/wreck.png" alt="" /></div><div><h3>WRECK</h3><div class="cat" data-i18n="c-toolkit">Toolkit &amp; CLI</div></div></div>
+              <p data-i18n="d-wreck">Watch Reverse Engineering &amp; Cracking Kit. Blueprint and CLI for customising your own Chinese smartwatch – with an AI as helper, lawful and reversible.</p>
+              <div class="links"><a class="btn sm primary gh" href="https://github.com/UniqueDroid/WRECK">GitHub</a><span class="version" hidden></span></div>
+            </article>
+
+            <article class="card" data-cat="esp32" data-repo="UniqueDroid/KaliberOS">
+              <div class="top"><div class="icon"><img src="assets/projects/kaliberos.svg" alt="" /></div><div><h3>KaliberOS</h3><div class="cat" data-i18n="c-watch">Smartwatch OS</div></div></div>
+              <p data-i18n="d-kaliberos">A JavaScript app framework for ESP32 watches and devices: QuickJS engine, HAL / Core / Unruh layers and apps called Complications. Target: Waveshare ESP32-C6 AMOLED watch.</p>
+              <div class="links"><a class="btn sm primary gh" href="https://github.com/UniqueDroid/KaliberOS">GitHub</a><span class="version" hidden></span></div>
+            </article>
+
+            <article class="card" data-cat="esp32" data-repo="UniqueDroid/PicoWatch">
+              <div class="top"><div class="icon white"><img src="assets/projects/picowatch.svg" alt="" /></div><div><h3>PicoWatch</h3><div class="cat" data-i18n="c-epaper">E-paper watch</div></div></div>
+              <p data-i18n="d-picowatch">Watch firmware based on SQFMI's Watchy: eight watch faces, BLE notifications, weather and more. Runs on Watchy V2 and a custom PCB V3 (ESP32-S3).</p>
+              <div class="links"><a class="btn sm primary" href="https://uniquedroid.github.io/unique-esp-web-flasher/" data-i18n="l-install">Install</a><a class="btn sm gh" href="https://github.com/UniqueDroid/PicoWatch">GitHub</a><span class="version" hidden></span></div>
+            </article>
+
+            <article class="card" data-cat="esp32" data-repo="UniqueDroid/PicoRead">
+              <div class="top"><div class="icon text" aria-hidden="true">PR</div><div><h3>PicoRead</h3><div class="cat" data-i18n="c-ereader">E-reader</div></div></div>
+              <p data-i18n="d-picoread">E-reader firmware for the Xteink X3 and X4, based on CrossPoint Reader – with web updates, bookmarks across books, an offline dictionary and a new home screen.</p>
+              <div class="links"><a class="btn sm primary" href="https://uniquedroid.github.io/unique-esp-web-flasher/" data-i18n="l-install">Install</a><a class="btn sm gh" href="https://github.com/UniqueDroid/PicoRead">GitHub</a><span class="version" hidden></span></div>
+            </article>
+
+            <article class="card" data-cat="esp32" data-repo="UniqueDroid/pfsense-status-esp32">
+              <div class="top"><div class="icon text" aria-hidden="true">pf</div><div><h3>pfSense Status</h3><div class="cat" data-i18n="c-dashboard">TFT dashboard</div></div></div>
+              <img class="shot" src="assets/projects/pfsense-dashboard.png" width="640" height="340" alt="pfSense Status dashboard" loading="lazy" />
+              <p data-i18n="d-pfsense">Live pfSense WAN/gateway status, system load and traffic on a small TFT display. Setup via captive portal, updates straight from GitHub.</p>
+              <div class="links"><a class="btn sm primary" href="https://uniquedroid.github.io/unique-esp-web-flasher/" data-i18n="l-install">Install</a><a class="btn sm gh" href="https://github.com/UniqueDroid/pfsense-status-esp32">GitHub</a><span class="version" hidden></span></div>
+            </article>
+
+            <article class="card" data-cat="esp32" data-repo="UniqueDroid/fritzbox-status-esp32">
+              <div class="top"><div class="icon text" aria-hidden="true">FB</div><div><h3>FRITZ!Box Status</h3><div class="cat" data-i18n="c-dashboard">TFT dashboard</div></div></div>
+              <img class="shot" src="assets/projects/fritzbox-dashboard.png" width="640" height="340" alt="FRITZ!Box Status dashboard" loading="lazy" />
+              <p data-i18n="d-fritzbox">The FRITZ!Box sibling of pfSense Status: live WAN status, traffic and connection quality on a TFT display, read via AVM's TR-064 interface.</p>
+              <div class="links"><a class="btn sm primary" href="https://uniquedroid.github.io/unique-esp-web-flasher/" data-i18n="l-install">Install</a><a class="btn sm gh" href="https://github.com/UniqueDroid/fritzbox-status-esp32">GitHub</a><span class="version" hidden></span></div>
+            </article>
+          </div>
+
+          <div class="band">
+            <div>
+              <h3 data-i18n="band-title">Flash it from your browser</h3>
+              <p data-i18n="band-text">The ESP32 projects install straight from Chrome or Edge over USB – no IDE, no toolchain.</p>
+            </div>
+            <a class="btn" href="https://uniquedroid.github.io/unique-esp-web-flasher/" data-i18n="band-cta">Open the Web Flasher</a>
           </div>
         </div>
-      </article>
+      </section>
 
-      <article class="card" data-repo="UniqueDroid/JAPT">
-        <div class="icon light"><img src="assets/projects/japt.png" alt="" /></div>
-        <div>
-          <h3>JAPT</h3>
-          <div class="meta"><span class="tag" data-i18n="tag-webapp">Web app</span><span class="version" hidden></span></div>
-          <p data-i18n="d-japt">Just Another PDF Tool. View, merge, split, organize, fill in, sign and redact PDFs – entirely in your browser, offline, with no uploads and no account.</p>
-          <div class="links">
-            <a class="btn primary" href="https://japt.is-cool.dev/app/" data-i18n="l-launch">Launch web app</a>
-            <a class="btn" href="https://japt.is-cool.dev/" data-i18n="l-website">Website</a>
-            <a class="btn gh" href="https://github.com/UniqueDroid/JAPT">GitHub</a>
+      <section class="block about" id="about">
+        <div class="container">
+          <h2 data-i18n="about-title">About</h2>
+          <div>
+            <p data-i18n="about-1">I'm Jan, a hobby developer. JanGadget is where my projects come together: embedded systems, smartwatches, self-hosted infrastructure and small tools I wanted to exist.</p>
+            <p data-i18n="about-2">Many projects start with a problem of my own – a NAS without updates, a watch to tinker with, a router I want to see at a glance – and end up on GitHub for anyone to use.</p>
+            <div class="chips"><span>ESP32</span><span>E-Paper</span><span>Android</span><span>Linux</span><span>Homelab</span><span>Web</span></div>
           </div>
         </div>
-      </article>
+      </section>
+    </main>
 
-      <article class="card" data-repo="UniqueDroid/WRECK">
-        <div class="icon"><img src="assets/projects/wreck.png" alt="" /></div>
-        <div>
-          <h3>WRECK</h3>
-          <div class="meta"><span class="tag" data-i18n="tag-toolkit">Toolkit &amp; CLI</span><span class="version" hidden></span></div>
-          <p data-i18n="d-wreck">Watch Reverse Engineering &amp; Cracking Kit. A blueprint and CLI for understanding and customising your own Chinese smartwatch – with an AI as your helper, lawful and always reversible.</p>
-          <div class="links">
-            <a class="btn primary gh" href="https://github.com/UniqueDroid/WRECK">GitHub</a>
-          </div>
-        </div>
-      </article>
-
-      <h2 class="section" data-i18n="sec-firmware">ESP32 firmware</h2>
-
-      <article class="card" data-repo="UniqueDroid/KaliberOS">
-        <div class="icon"><img src="assets/projects/kaliberos.svg" alt="" /></div>
-        <div>
-          <h3>KaliberOS</h3>
-          <div class="meta"><span class="tag" data-i18n="tag-watch">Smartwatch</span><span class="version" hidden></span></div>
-          <p data-i18n="d-kaliberos">A JavaScript app framework for ESP32 watches and devices. QuickJS engine, layered HAL / Core / Unruh architecture and apps called Complications – target device is the Waveshare ESP32-C6 Touch AMOLED watch.</p>
-          <div class="links">
-            <a class="btn primary gh" href="https://github.com/UniqueDroid/KaliberOS">GitHub</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" data-repo="UniqueDroid/PicoWatch">
-        <div class="icon light"><img src="assets/projects/picowatch.svg" alt="" /></div>
-        <div>
-          <h3>PicoWatch</h3>
-          <div class="meta"><span class="tag" data-i18n="tag-epaper">E-paper watch</span><span class="version" hidden></span></div>
-          <p data-i18n="d-picowatch">E-paper watch firmware, a fork of SQFMI's Watchy with eight watch faces, BLE notifications, weather and more. Runs on Watchy V2 and a custom PCB V3 (ESP32-S3).</p>
-          <div class="links">
-            <a class="btn primary" href="https://uniquedroid.github.io/unique-esp-web-flasher/" data-i18n="l-install">Install in browser</a>
-            <a class="btn gh" href="https://github.com/UniqueDroid/PicoWatch">GitHub</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" data-repo="UniqueDroid/PicoRead">
-        <div class="icon text" aria-hidden="true">PR</div>
-        <div>
-          <h3>PicoRead</h3>
-          <div class="meta"><span class="tag" data-i18n="tag-ereader">E-reader</span><span class="version" hidden></span></div>
-          <p data-i18n="d-picoread">E-reader firmware for the Xteink X3 and X4, a fork of CrossPoint Reader – with web firmware updates, bookmarks across books, an offline dictionary and a new home-screen theme.</p>
-          <div class="links">
-            <a class="btn primary" href="https://uniquedroid.github.io/unique-esp-web-flasher/" data-i18n="l-install">Install in browser</a>
-            <a class="btn gh" href="https://github.com/UniqueDroid/PicoRead">GitHub</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" data-repo="UniqueDroid/pfsense-status-esp32">
-        <div class="icon text" aria-hidden="true">pf</div>
-        <div>
-          <h3>pfSense Status</h3>
-          <div class="meta"><span class="tag" data-i18n="tag-dashboard">TFT dashboard</span><span class="version" hidden></span></div>
-          <p data-i18n="d-pfsense">A small ESP32 dashboard showing live pfSense WAN/gateway status, system load and traffic on a TFT display. Setup via captive portal, updates straight from GitHub.</p>
-          <img class="shot" src="assets/projects/pfsense-dashboard.png" width="640" height="340" alt="pfSense Status dashboard screen" loading="lazy" />
-          <div class="links">
-            <a class="btn primary" href="https://uniquedroid.github.io/unique-esp-web-flasher/" data-i18n="l-install">Install in browser</a>
-            <a class="btn gh" href="https://github.com/UniqueDroid/pfsense-status-esp32">GitHub</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" data-repo="UniqueDroid/fritzbox-status-esp32">
-        <div class="icon text" aria-hidden="true">FB</div>
-        <div>
-          <h3>FRITZ!Box Status</h3>
-          <div class="meta"><span class="tag" data-i18n="tag-dashboard">TFT dashboard</span><span class="version" hidden></span></div>
-          <p data-i18n="d-fritzbox">The sibling of pfSense Status for FRITZ!Box routers: live WAN status, traffic and connection quality on a TFT display, read via AVM's TR-064 interface.</p>
-          <img class="shot" src="assets/projects/fritzbox-dashboard.png" width="640" height="340" alt="FRITZ!Box Status dashboard screen" loading="lazy" />
-          <div class="links">
-            <a class="btn primary" href="https://uniquedroid.github.io/unique-esp-web-flasher/" data-i18n="l-install">Install in browser</a>
-            <a class="btn gh" href="https://github.com/UniqueDroid/fritzbox-status-esp32">GitHub</a>
-          </div>
-        </div>
-      </article>
-
-      <div class="note" data-i18n="note"><strong>Flash ESP32 firmware without an IDE:</strong> the <a href="https://uniquedroid.github.io/unique-esp-web-flasher/">Unique ESP32 Web Flasher</a> installs these projects directly from Chrome or Edge over USB.</div>
-
-      <footer>
+    <footer>
+      <div class="container">
+        <a class="brand" href="#top">JanGadget</a>
         <div>Made by JanGadget</div>
-      </footer>
-    </div>
+      </div>
+    </footer>
 
     <script>
-      const T = {
-        de: {
-          "doc-title": "JanGadget – Projekte",
-          "title": "Projekte",
-          "intro": "Open-Source-Projekte, die ich in meiner Freizeit baue: Firmware für NAS, Uhren und E-Reader, ein lokaler KI-Server für Android und Tools, die direkt im Browser laufen.",
-          "sec-software": "Software &amp; Systeme",
-          "sec-firmware": "ESP32-Firmware",
-          "tag-nas": "NAS-Firmware",
-          "tag-webapp": "Web-App",
-          "tag-toolkit": "Toolkit &amp; CLI",
-          "tag-watch": "Smartwatch",
-          "tag-epaper": "E-Paper-Uhr",
-          "tag-ereader": "E-Reader",
-          "tag-dashboard": "TFT-Dashboard",
-          "l-website": "Webseite",
-          "l-launch": "Web-App starten",
-          "l-install": "Im Browser installieren",
-          "d-shareos": "Ein modernes System für dein D-Link NAS. Freie Open-Source-Firmware, die ausgemusterte D-Link-ShareCenter-Boxen (DNS-320L, DNS-320, DNS-325, DNS-1200-05) wieder nutzbar macht. Basiert auf Alt-F.",
-          "d-pocketnode": "Dein KI-Server, lokal auf Android. Macht ein Smartphone zum lokalen LLM-Server mit OpenAI-kompatibler API, GPU-Beschleunigung, Web-Chat und Admin-Oberfläche – ohne Cloud.",
-          "d-japt": "Just Another PDF Tool. PDFs ansehen, zusammenfügen, teilen, sortieren, ausfüllen, signieren und schwärzen – komplett im Browser, offline, ohne Upload und ohne Konto.",
-          "d-wreck": "Watch Reverse Engineering &amp; Cracking Kit. Bauplan und CLI, um die eigene China-Smartwatch zu verstehen und anzupassen – mit einer KI als Helfer, legal und jederzeit umkehrbar.",
-          "d-kaliberos": "Ein JavaScript-App-Framework für ESP32-Uhren und -Geräte. QuickJS-Engine, geschichtete HAL-/Core-/Unruh-Architektur und Apps namens Complications – Zielgerät ist die Waveshare ESP32-C6 Touch AMOLED Uhr.",
-          "d-picowatch": "E-Paper-Uhren-Firmware, ein Fork von SQFMIs Watchy mit acht Zifferblättern, BLE-Benachrichtigungen, Wetter und mehr. Läuft auf Watchy V2 und einer eigenen PCB V3 (ESP32-S3).",
-          "d-picoread": "E-Reader-Firmware für Xteink X3 und X4, ein Fork von CrossPoint Reader – mit Firmware-Updates über das Web, buchübergreifenden Lesezeichen, Offline-Wörterbuch und neuem Startbildschirm.",
-          "d-pfsense": "Ein kleines ESP32-Dashboard mit Live-Status von pfSense: WAN/Gateway, Systemlast und Traffic auf einem TFT-Display. Einrichtung per Captive Portal, Updates direkt von GitHub.",
-          "d-fritzbox": "Das Geschwisterprojekt von pfSense Status für FRITZ!Box-Router: Live-WAN-Status, Traffic und Verbindungsqualität auf einem TFT-Display, ausgelesen über AVMs TR-064-Schnittstelle.",
-          "note": "<strong>ESP32-Firmware ohne IDE flashen:</strong> Der <a href=\"https://uniquedroid.github.io/unique-esp-web-flasher/\">Unique ESP32 Web Flasher</a> installiert diese Projekte direkt aus Chrome oder Edge per USB.",
-          "latest": "Version"
-        }
+      const DE = {
+        "doc-title": "JanGadget – Projekte",
+        "nav-projects": "Projekte",
+        "nav-about": "Über mich",
+        "hero-title": "Firmware, Tools &amp; <em>Gadgets</em> – gebaut in meiner Freizeit.",
+        "hero-lead": "Ich gebe alter Hardware ein zweites Leben, bringe KI aufs Smartphone und baue kleine ESP32-Geräte für mein Homelab. Alles hier ist Open Source und liegt auf GitHub.",
+        "cta-projects": "Projekte ansehen",
+        "cta-github": "GitHub-Profil",
+        "stat-projects": "Projekte",
+        "stat-esp": "ESP32-Firmwares",
+        "stat-lang": "Sprachen",
+        "projects-title": "Projekte",
+        "projects-sub": "Von NAS-Firmware bis zur E-Paper-Uhr.",
+        "f-all": "Alle",
+        "f-software": "Software &amp; Systeme",
+        "f-esp32": "ESP32-Firmware",
+        "c-nas": "NAS-Firmware",
+        "c-webapp": "Web-App",
+        "c-toolkit": "Toolkit &amp; CLI",
+        "c-watch": "Smartwatch-OS",
+        "c-epaper": "E-Paper-Uhr",
+        "c-ereader": "E-Reader",
+        "c-dashboard": "TFT-Dashboard",
+        "l-website": "Webseite",
+        "l-launch": "App starten",
+        "l-install": "Installieren",
+        "d-shareos": "Ein modernes System für dein D-Link NAS. Freie Firmware, die ausgemusterte ShareCenter-Boxen (DNS-320L, DNS-320, DNS-325, DNS-1200-05) wieder nutzbar macht. Basiert auf Alt-F.",
+        "d-pocketnode": "Dein KI-Server, lokal auf Android. Ein lokaler LLM-Server mit OpenAI-kompatibler API, GPU-Beschleunigung, Web-Chat und Admin-Oberfläche – ohne Cloud.",
+        "d-japt": "Just Another PDF Tool. PDFs ansehen, zusammenfügen, teilen, ausfüllen, signieren und schwärzen – komplett im Browser, offline, ohne Upload und Konto.",
+        "d-wreck": "Watch Reverse Engineering &amp; Cracking Kit. Bauplan und CLI, um die eigene China-Smartwatch anzupassen – mit KI als Helfer, legal und umkehrbar.",
+        "d-kaliberos": "Ein JavaScript-App-Framework für ESP32-Uhren und -Geräte: QuickJS-Engine, HAL-/Core-/Unruh-Schichten und Apps namens Complications. Ziel: Waveshare ESP32-C6 AMOLED Uhr.",
+        "d-picowatch": "Uhren-Firmware auf Basis von SQFMIs Watchy: acht Zifferblätter, BLE-Benachrichtigungen, Wetter und mehr. Läuft auf Watchy V2 und einer eigenen PCB V3 (ESP32-S3).",
+        "d-picoread": "E-Reader-Firmware für Xteink X3 und X4 auf Basis von CrossPoint Reader – mit Web-Updates, buchübergreifenden Lesezeichen, Offline-Wörterbuch und neuem Startbildschirm.",
+        "d-pfsense": "Live-Status von pfSense – WAN/Gateway, Systemlast und Traffic – auf einem kleinen TFT-Display. Einrichtung per Captive Portal, Updates direkt von GitHub.",
+        "d-fritzbox": "Das FRITZ!Box-Gegenstück zu pfSense Status: Live-WAN-Status, Traffic und Verbindungsqualität auf einem TFT-Display, ausgelesen über AVMs TR-064.",
+        "band-title": "Direkt aus dem Browser flashen",
+        "band-text": "Die ESP32-Projekte lassen sich direkt aus Chrome oder Edge per USB installieren – ohne IDE, ohne Toolchain.",
+        "band-cta": "Web Flasher öffnen",
+        "about-title": "Über mich",
+        "about-1": "Ich bin Jan, Hobby-Entwickler. JanGadget ist der Ort, an dem meine Projekte zusammenkommen: Embedded-Systeme, Smartwatches, selbst gehostete Infrastruktur und kleine Tools, die es so noch nicht gab.",
+        "about-2": "Viele Projekte beginnen mit einem eigenen Problem – ein NAS ohne Updates, eine Uhr zum Basteln, ein Router, den ich auf einen Blick sehen will – und landen dann auf GitHub, damit alle sie nutzen können."
       };
       const nodes = [...document.querySelectorAll("[data-i18n]")];
       const EN = Object.fromEntries(nodes.map((n) => [n.dataset.i18n, n.innerHTML]));
       EN["doc-title"] = document.title;
-
       function setLang(lang) {
-        const dict = lang === "de" ? T.de : EN;
+        const dict = lang === "de" ? DE : EN;
         nodes.forEach((n) => { const v = dict[n.dataset.i18n]; if (v) n.innerHTML = v; });
         document.title = dict["doc-title"];
         document.documentElement.lang = lang;
-        document.querySelectorAll("[data-set-lang]").forEach((b) =>
-          b.setAttribute("aria-pressed", String(b.dataset.setLang === lang)));
+        document.querySelectorAll("[data-set-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setLang === lang)));
         try { localStorage.setItem("jg-lang", lang); } catch (e) {}
       }
-      document.querySelectorAll("[data-set-lang]").forEach((b) =>
-        b.addEventListener("click", () => setLang(b.dataset.setLang)));
-
+      document.querySelectorAll("[data-set-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.setLang)));
       let start = new URLSearchParams(location.search).get("lang");
       if (!start) { try { start = localStorage.getItem("jg-lang"); } catch (e) {} }
       if (!start) start = (navigator.language || "en").toLowerCase().startsWith("de") ? "de" : "en";
       setLang(start === "de" ? "de" : "en");
 
-      // Latest release tag per project, like the web flasher does.
+      document.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        document.querySelectorAll(".card").forEach((c) => { c.hidden = b.dataset.filter !== "all" && c.dataset.cat !== b.dataset.filter; });
+      }));
+
       document.querySelectorAll(".card[data-repo]").forEach(async (card) => {
         const badge = card.querySelector(".version");
         try {
@@ -335,8 +373,8 @@
         } catch (e) {}
       });
 
-      const ghIcon = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
-      document.querySelectorAll(".btn.gh").forEach((a) => a.insertAdjacentHTML("afterbegin", ghIcon));
+      const gh = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+      document.querySelectorAll(".gh").forEach((a) => a.insertAdjacentHTML("afterbegin", gh));
     </script>
   </body>
 </html>
